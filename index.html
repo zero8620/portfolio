@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>山田太郎 // Game Programmer Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="viewport-shell">
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="site-logo">
+        <span class="logo-mark">♔</span>
+        <span>YAMADA TARO // ARCHIVE</span>
+      </a>
+      <div class="header-controls">
+        <button id="btn-view-toggle" class="sys-btn" type="button">表示：PC / スマホ切替</button>
+        <button id="btn-theme-toggle" class="sys-btn" type="button">反転：ダーク</button>
+        <button id="btn-print-pdf" class="sys-btn primary" type="button">PDF出力</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. 軽い自己紹介 -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-tag-row">
+        <span class="slash-tag">PROFILE // 00</span>
+        <span class="role-sub">GAME PROGRAMMER / SOFTWARE ENGINEER</span>
+      </div>
+      <h1 class="hero-name">
+        山田 太郎 <span class="sub-roman">TARO YAMADA</span>
+      </h1>
+      <p class="hero-lead">
+        HAL東京 ゲーム4年制ゲーム制作コース プログラミング専攻 3年（2028年3月卒業予定）。<br />
+        ゲームエンジンに頼り切らず、C++ / DirectX 11 を用いた描画・物理・状態管理の基礎実装と、C# / .NET MAUI によるマルチプラットフォームの対話アプリ設計に取り組んでいます。
+      </p>
+
+      <div class="profile-grid">
+        <div class="profile-cell">
+          <span class="profile-label">AFFILIATION</span>
+          <span class="profile-val">HAL東京 ゲーム4年制</span>
+        </div>
+        <div class="profile-cell">
+          <span class="profile-label">COURSE / GRADE</span>
+          <span class="profile-val">ゲーム制作・プログラミング専攻 3年</span>
+        </div>
+        <div class="profile-cell">
+          <span class="profile-label">GRADUATION</span>
+          <span class="profile-val">2028年 3月 卒業予定</span>
+        </div>
+        <div class="profile-cell">
+          <span class="profile-label">AWARDS</span>
+          <span class="profile-val">1年次 努力賞 / 2年次 銅賞</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 目次 -->
+  <nav id="toc" class="toc-section" aria-label="目次">
+    <div class="container">
+      <div class="toc-box">
+        <h2 class="toc-title">INDEX // 目次</h2>
+        <div class="toc-grid">
+          <a href="#skills" class="toc-link"><span class="toc-num">01</span> 言語経歴・使用API / ライブラリ</a>
+          <a href="#work-epsilon" class="toc-link"><span class="toc-num">02</span> 疑似AIアシスタント（イプシロン）</a>
+          <a href="#work-wire" class="toc-link"><span class="toc-num">03</span> ハイスピード・ワイヤーアクション</a>
+          <a href="#work-card" class="toc-link"><span class="toc-num">04</span> パズル型デッキ構築カードバトル</a>
+          <a href="#work-race" class="toc-link"><span class="toc-num">05</span> アニマルレースゲーム（2年次 銅賞）</a>
+          <a href="#work-tetris" class="toc-link"><span class="toc-num">06</span> モノクロテトリス（1年次 努力賞）</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 3. 言語経歴 & 使用API・ライブラリ -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">SECTION 01 // TECHNICAL BACKGROUND</span>
+            <h2 class="section-title">使用言語経歴・API / ライブラリ</h2>
+          </div>
+          <p class="section-note">これまでの制作で使用してきた言語とAPI群</p>
+        </div>
+
+        <div class="lang-bars">
+          <div class="lang-card">
+            <div class="lang-top">
+              <span class="lang-name">C++</span>
+              <span class="lang-years">3年</span>
+            </div>
+            <p class="lang-desc">コンソール基礎からDirectX 11 / Win32を用いた2D・3Dゲーム基盤、物理・状態管理の実装に使用。</p>
+          </div>
+          <div class="lang-card">
+            <div class="lang-top">
+              <span class="lang-name">C#</span>
+              <span class="lang-years">3年</span>
+            </div>
+            <p class="lang-desc">.NET MAUIを用いたWindows / Androidアプリ開発、NLU・感情演算・文合成エンジンの設計に使用。</p>
+          </div>
+          <div class="lang-card">
+            <div class="lang-top">
+              <span class="lang-name">HLSL</span>
+              <span class="lang-years">2年</span>
+            </div>
+            <p class="lang-desc">DirectX 11環境における頂点・ピクセルシェーダーの記述、2D/3D描画パイプラインの制御に使用。</p>
+          </div>
+          <div class="lang-card">
+            <div class="lang-top">
+              <span class="lang-name">JavaScript</span>
+              <span class="lang-years">1年</span>
+            </div>
+            <p class="lang-desc">WebポートフォリオのDOM制御・レスポンシブ表示切替・インタラクティブUIの構築に使用。</p>
+          </div>
+        </div>
+
+        <div class="api-box">
+          <h3 class="api-box-title">USED APIs &amp; LIBRARIES // プロジェクト参照ベースの使用技術</h3>
+          <div class="api-groups">
+            <div class="api-group">
+              <h4>Graphics / Audio (C++)</h4>
+              <div class="api-tags">
+                <span class="api-tag">Direct3D 11</span>
+                <span class="api-tag">Direct2D / DirectWrite</span>
+                <span class="api-tag">DirectXMath</span>
+                <span class="api-tag">DirectXTex</span>
+                <span class="api-tag">WICTextureLoader11</span>
+                <span class="api-tag">XAudio2</span>
+                <span class="api-tag">GDI+</span>
+                <span class="api-tag">WinMM</span>
+              </div>
+            </div>
+            <div class="api-group">
+              <h4>App / Framework (C#)</h4>
+              <div class="api-tags">
+                <span class="api-tag">.NET 9</span>
+                <span class="api-tag">.NET MAUI</span>
+                <span class="api-tag">XAML</span>
+                <span class="api-tag">System.Text.Json</span>
+              </div>
+            </div>
+            <div class="api-group">
+              <h4>System / 3D Asset / Console</h4>
+              <div class="api-tags">
+                <span class="api-tag">Win32 API</span>
+                <span class="api-tag">Assimp (3Dモデル読込)</span>
+                <span class="api-tag">WIC (wincodec)</span>
+                <span class="api-tag">D3DCompiler</span>
+                <span class="api-tag">STL</span>
+                <span class="api-tag">conioex.h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 各作品詳細 -->
+    <section id="works" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">SECTION 02 // WORKS &amp; CORE CODE</span>
+            <h2 class="section-title">制作作品一覧（概要・コアコード・難所）</h2>
+          </div>
+          <p class="section-note">自主制作3作品＋学内受賞2作品の計5作品</p>
+        </div>
+
+        <!-- ==========================================
+             01: イプシロン
+             ========================================== -->
+        <article id="work-epsilon" class="dossier-card featured">
+          <div class="dossier-topbar">
+            <span class="piece-code"><span class="piece-symbol">♔</span> WORK_01 // KING : 最注力自主制作</span>
+            <div class="dossier-specs">
+              <span class="spec-pill">個人制作</span>
+              <span class="spec-pill">C# / .NET MAUI</span>
+              <span class="spec-pill">Windows / Android</span>
+            </div>
+          </div>
+          <div class="dossier-body">
+            <div class="work-title-row">
+              <h3 class="work-title">INSPACE Assistant（イプシロン）</h3>
+            </div>
+            <p class="work-lead">外部AI API不使用。ユーザーとの対話や好みに応じて「その人だけの親愛なる隣人」へ育つローカル思考アプリ</p>
+
+            <div class="work-split">
+              <div>
+                <div class="desc-block">
+                  <span class="block-label">OVERVIEW // ゲーム・アプリ説明</span>
+                  <p>
+                    1通りの固定キャラではなく、日々の会話・好み・接し方によって友人にも恋人にも相棒にもなる「唯一無二の隣人」を目指して制作した対話アプリです。通信やAPIコストを気にせずいつでも隣にいられるよう、意図解析（NLU）・記憶学習・感情演算・文合成をすべてローカルC#で組んでいます。
+                  </p>
+                </div>
+                <div class="struggle-block">
+                  <span class="block-label">CHALLENGE // 苦戦した点・難しかった理論</span>
+                  <p>
+                    「心の軸（喜び/悲しみ/怒り/愛情）× 4感情値 × 口調属性 × 過去の記憶」という複数変数を同時に動かしながら、ツギハギにならない日本語をリアルタイム合成する設計に最も苦戦しました。単純な文字列結合では前後の文脈が破綻するため、前のターンの怒りや寂しさを「余韻前置き」として優先統合するパイプラインを組むことで、感情の連続性を保てるようになりました。
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <div class="screenshot-slot">
+                  <span class="screenshot-slot-badge">SCREENSHOT SPACE</span>
+                  <div class="screenshot-slot-title">実機チャット画面 / 思考モニターのスクショ予定枠</div>
+                  <div class="screenshot-slot-hint">後ほど assets/ に画像を配置して差し替え</div>
+                </div>
+
+                <div class="epsilon-mini">
+                  <div class="mode-selector">
+                    <button class="mode-btn active" type="button" data-persona="partner">01 / 相棒・友人</button>
+                    <button class="mode-btn" type="button" data-persona="loving">02 / 親愛・寄り添い</button>
+                  </div>
+                  <div class="unit-monitor">
+                    <div class="unit-portrait"><img id="sim-char-img" src="assets/epsilon_cheer.png" alt="イプシロン" /></div>
+                    <div>
+                      <div id="sim-ai-text" class="unit-output">「全然大丈夫ですよ！遅くまでお疲れさまです！まずは一息つきましょう！」</div>
+                      <div id="sim-trace-text" class="unit-log">LOG // 軸:Joy × 相棒 | 怒り減衰 -60</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="code-showcase">
+              <div class="code-header">
+                <span class="code-file">Services/DialogueEngine/ThoughtEngine.cs (抜粋)</span>
+                <span class="code-note">知覚 → 記憶照合 → 感情演算 → 動的合成のコアサイクル</span>
+              </div>
+              <pre class="code-pre"><code>public string ThinkAndRespond(string input, MemoryService? memory)
+{
+    // 1. 知覚（NLU解析）
+    var nlu = _nlu.Analyze(input);
+    LastTone = nlu.Tone;
+    _state.UpdateOnUserTurn(nlu);
+
+    // 2. 記憶の自律学習 ＆ 連想照合
+    _cognitive.LearnFromTurn(input, nlu, _state, memory);
+
+    // 3. 感情演算（メイン感情に基づく動的変化）
+    string emotionDelta = _emotionEngine.UpdateEmotion(nlu, Emotion);
+
+    // 4. 動的発話合成（属性 × メイン感情 × 記憶）
+    string reply = _nlg.Synthesize(
+        nlu, Emotion, _state, _cognitive, memory,
+        out string strategyUsed, out string reasonUsed);
+    return reply;
+}</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             02: ワイヤーアクション
+             ========================================== -->
+        <article id="work-wire" class="dossier-card">
+          <div class="dossier-topbar">
+            <span class="piece-code"><span class="piece-symbol">♕</span> WORK_02 // QUEEN : 自主制作</span>
+            <div class="dossier-specs">
+              <span class="spec-pill">個人制作</span>
+              <span class="spec-pill">C++ / DirectX 11 / HLSL</span>
+              <span class="spec-pill">エンジン不使用</span>
+            </div>
+          </div>
+          <div class="dossier-body">
+            <div class="work-title-row">
+              <h3 class="work-title">ハイスピード・ワイヤーアクション（タイトル保留）</h3>
+            </div>
+            <p class="work-lead">地形・敵・敵弾のすべてをワイヤーの起点に変え、高速移動と斬撃を繋ぐ2Dアクション</p>
+
+            <div class="work-split">
+              <div>
+                <div class="desc-block">
+                  <span class="block-label">OVERVIEW // ゲーム説明</span>
+                  <p>
+                    ゲームエンジンを使わず、DirectX 11の描画・サウンド・入力基盤から自作した2Dアクションゲームです。ワイヤーを当てた対象が「壁なら振り子スイング」「敵なら高速接近斬り」「敵弾なら弾き返し」と変化し、滞空中のバレットタイム（スロー）で次の軌道を選びながら戦います。
+                  </p>
+                </div>
+                <div class="struggle-block">
+                  <span class="block-label">CHALLENGE // 苦戦した点・難しかった理論</span>
+                  <p>
+                    振り子のロープ拘束物理と、プレイヤーが気持ちよく狙えるソフトロック照準補正の両立に苦戦しました。純粋な物理計算通りに法線速度を消すだけだと勢いが死んでしまい、高速アクションの爽快感が落ちるため、接線方向へのベクトル変換とレイキャストによる障害物貫通防止を細かく調整しました。
+                  </p>
+                </div>
+              </div>
+
+              <div class="screenshot-slot">
+                <span class="screenshot-slot-badge">SCREENSHOT SPACE</span>
+                <div class="screenshot-slot-title">ワイヤー移動・スロー演出のスクショ予定枠</div>
+                <div class="screenshot-slot-hint">後ほど assets/ に画像を配置して差し替え</div>
+              </div>
+            </div>
+
+            <div class="code-showcase">
+              <div class="code-header">
+                <span class="code-file">src/Game/Chain.cpp (抜粋)</span>
+                <span class="code-note">敵 → 自作アンカー → 地形 → 敵弾 の優先度つきソフトロック照準</span>
+              </div>
+              <pre class="code-pre"><code>// 敵 -> 設置した杭槍アンカー -> ステージアンカー -> 敵弾の順で照準補正をかける
+EnemyBase* target = FindSoftLockEnemy(origin, aimDir, stage, enemies);
+if (target != nullptr)
+{
+    m_dir = (target->pos - origin).Normalized();
+    m_currentMaxRange = target->IsMarked() ? (MAX_RANGE * 1.85f) : MAX_RANGE;
+    return;
+}
+if (CanSoftLockCustomAnchor(origin, aimDir, stage, customAnchorPos))
+{
+    m_dir = (*customAnchorPos - origin).Normalized();
+    m_currentMaxRange = 2200.0f;
+    return;
+}</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             03: カードバトル
+             ========================================== -->
+        <article id="work-card" class="dossier-card">
+          <div class="dossier-topbar">
+            <span class="piece-code"><span class="piece-symbol">♗</span> WORK_03 // BISHOP : 自主制作</span>
+            <div class="dossier-specs">
+              <span class="spec-pill">個人制作</span>
+              <span class="spec-pill">C++ / Win32 API / GDI+</span>
+              <span class="spec-pill">エンジン不使用</span>
+            </div>
+          </div>
+          <div class="dossier-body">
+            <div class="work-title-row">
+              <h3 class="work-title">一撃必殺パズル型デッキ構築カードバトル（タイトル保留）</h3>
+            </div>
+            <p class="work-lead">「1ターンで山札0枚かつ敵HP0」が勝利条件。あえて敵を回復・延命して枚数を合わせるパズルカード戦</p>
+
+            <div class="work-split">
+              <div>
+                <div class="desc-block">
+                  <span class="block-label">OVERVIEW // ゲーム説明</span>
+                  <p>
+                    カードのコスト＝山札から引く枚数となっており、「山札を残したまま敵を倒すとオーバーキル敗北」になる独自ルールのカードバトルです。山札を削り切るために敵を回復させたりシールドを貼ったりするカードが存在し、全5ステージ×3フロアと20枚デッキ編集・セーブ機能を実装しています。
+                  </p>
+                </div>
+                <div class="struggle-block">
+                  <span class="block-label">CHALLENGE // 苦戦した点・難しかった理論</span>
+                  <p>
+                    山札残数と敵HPという2つの値を同時にゼロへ収束させるゲームバランスの数理設計と、9つの進行フェーズ＋山札選択モードが絡み合う状態遷移のバグ防止に苦戦しました。プレイヤーの暗算負担を減らすため、ホバー時に予測HPとオーバーキル警告を事前計算する仕組みを組み込みました。
+                  </p>
+                </div>
+              </div>
+
+              <div class="screenshot-slot">
+                <span class="screenshot-slot-badge">SCREENSHOT SPACE</span>
+                <div class="screenshot-slot-title">バトル画面・予測プレビューUIのスクショ予定枠</div>
+                <div class="screenshot-slot-hint">後ほど assets/ に画像を配置して差し替え</div>
+              </div>
+            </div>
+
+            <div class="code-showcase">
+              <div class="code-header">
+                <span class="code-file">BattleManager.cpp (抜粋)</span>
+                <span class="code-note">山札0枚と敵撃破の同時達成（PERFECT KILL）判定コア</span>
+              </div>
+              <pre class="code-pre"><code>void BattleManager::CheckPostActionState() {
+    int nowDrawPile = m_player.GetRemainingDrawPile();
+
+    // 勝敗判定：敵のHPが0になった瞬間、山札も0枚なら勝利
+    if (m_enemy.IsDead()) {
+        if (nowDrawPile == 0) {
+            SoundFX::Play(SoundFX::SFX_VICTORY);
+            AddVfx(4, 980.0f, 260.0f, Color(255, 255, 230, 90), 0.55f);
+            TriggerShake(0.28f, 10.0f);
+            m_phase = (m_currentFloor &lt; MAX_FLOORS) ? PHASE_FLOOR_CLEAR_DELAY : PHASE_VICTORY;
+        }
+    }
+}</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             04: 2年次 アニマルレースゲーム（銅賞）
+             ========================================== -->
+        <article id="work-race" class="dossier-card">
+          <div class="dossier-topbar">
+            <span class="piece-code"><span class="piece-symbol">♘</span> WORK_04 // KNIGHT : チーム制作</span>
+            <div class="dossier-specs">
+              <span class="spec-pill">チーム制作</span>
+              <span class="spec-pill">C++ / DirectX 11 / Assimp</span>
+              <span class="spec-pill">2年次制作</span>
+            </div>
+          </div>
+          <div class="dossier-body">
+            <div class="work-title-row">
+              <h3 class="work-title">アニマルレースゲーム</h3>
+              <span class="award-badge">2年次 学内イベント 銅賞</span>
+            </div>
+            <p class="work-lead">担当箇所：タイトル画面・リザルト画面の実装、および各アニマルの挙動・バランス微調整</p>
+
+            <div class="work-split">
+              <div>
+                <div class="desc-block">
+                  <span class="block-label">OVERVIEW // ゲーム説明と担当範囲</span>
+                  <p>
+                    複数人のチームで制作した3Dレースゲームです。自分はゲームの顔となるタイトル画面（3Dメリーゴーランドモデルやアニメーション演出、フェード・BGM制御を含む）とリザルト画面、ならびに各動物の速度感の微調整を担当しました。
+                  </p>
+                </div>
+                <div class="struggle-block">
+                  <span class="block-label">CHALLENGE // 苦戦した点</span>
+                  <p>
+                    開発途中の仕様見直しで当初の担当パートが没になる状況の中、チーム全体の完成度を優先して画面遷移や演出（2Dスプライトと3Dモデルの深度テスト切り替え、BGMフェード連携）および各動物の調整へ切り替え、破綻なく賞に届く品質まで仕上げる部分に苦心しました。
+                  </p>
+                </div>
+              </div>
+
+              <div class="screenshot-slot">
+                <span class="screenshot-slot-badge">SCREENSHOT SPACE</span>
+                <div class="screenshot-slot-title">タイトル画面 / リザルト画面のスクショ予定枠</div>
+                <div class="screenshot-slot-hint">後ほど assets/ に画像を配置して差し替え</div>
+              </div>
+            </div>
+
+            <div class="code-showcase">
+              <div class="code-header">
+                <span class="code-file">2年時_アニマルレースゲーム/title.cpp (抜粋)</span>
+                <span class="code-note">担当したタイトル画面の初期化・3Dモデル/BGMフェード制御</span>
+              </div>
+              <pre class="code-pre"><code>void Title_Initialize()
+{
+    CrayonAnim_SetRequestErase(true);
+    s_RequestGoGame = false;
+    g_TitleTexId = Texture_Load(L"asset/Title/title.jpg", false);
+    g_TItleTexLogo = Texture_Load(L"asset/Title/Logo.png", false);
+    g_CarouselModel = ModelLoad("asset/model/carousel.fbx");
+
+    Fade_Start(1.0f, true);
+    StageBgm::StopAll(0.5f);
+    StageBgm::PlayBGM(kBgmIdTitle, "asset/Sound/01_BGM/bgm_Title.wav", 1.0f, true, 0.7f);
+}</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             05: 1年次 モノクロテトリス（努力賞）
+             ========================================== -->
+        <article id="work-tetris" class="dossier-card">
+          <div class="dossier-topbar">
+            <span class="piece-code"><span class="piece-symbol">♖</span> WORK_05 // ROOK : 1年次制作</span>
+            <div class="dossier-specs">
+              <span class="spec-pill">個人制作</span>
+              <span class="spec-pill">C++ / conioex.h</span>
+              <span class="spec-pill">1年次制作</span>
+            </div>
+          </div>
+          <div class="dossier-body">
+            <div class="work-title-row">
+              <h3 class="work-title">モノクロテトリス</h3>
+              <span class="award-badge">1年次 学内イベント 努力賞</span>
+            </div>
+            <p class="work-lead">7種ミノ×4回転・ホールド・ネクスト・ライン消去をコンソール上で実装した原点作品</p>
+
+            <div class="work-split">
+              <div>
+                <div class="desc-block">
+                  <span class="block-label">OVERVIEW // ゲーム説明</span>
+                  <p>
+                    入学1年次に初めて1本のゲームとして完成させたモノクロ表現のテトリスです。2次元配列のフィールド管理、4×4ミノの回転テーブル、ホールド機能、スコアとレベルによる落下速度変化を一通り実装しています。
+                  </p>
+                </div>
+                <div class="struggle-block">
+                  <span class="block-label">CHALLENGE // 苦戦した点</span>
+                  <p>
+                    コンソール描画でのチラつきを抑えつつ、ミノの回転や横移動時に壁・既存ブロックへめり込まない衝突判定（<code>isHit</code>）と、複数行同時消去時の段落下ループをバグなく組む部分に最初は非常に苦戦しました。この配列と座標判定の感覚が後の作品すべての土台になっています。
+                  </p>
+                </div>
+              </div>
+
+              <div class="screenshot-slot">
+                <span class="screenshot-slot-badge">SCREENSHOT SPACE</span>
+                <div class="screenshot-slot-title">プレイ画面のスクショ予定枠</div>
+                <div class="screenshot-slot-hint">後ほど assets/ に画像を配置して差し替え</div>
+              </div>
+            </div>
+
+            <div class="code-showcase">
+              <div class="code-header">
+                <span class="code-file">1年次_TETRIS/game.cpp (抜粋)</span>
+                <span class="code-note">4×4ミノ配列と盤面配列の衝突判定コアロジック</span>
+              </div>
+              <pre class="code-pre"><code>bool isHit(int argMinoX, int argMinoY, int argMinoType, int argMinoAngle)
+{
+    for (int i = 0; i &lt; MINO_HEIGHT; ++i)
+    {
+        for (int j = 0; j &lt; MINO_WIDTH; ++j)
+        {
+            if (minoShapes[argMinoType][argMinoAngle][i][j] &amp;&amp;
+                field[argMinoY + i][argMinoX + j])
+            {
+                return true;
+            }
+        }
+    }
+    return false;
+}</code></pre>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>YAMADA TARO // PORTFOLIO ARCHIVE</span>
+    </div>
+  </footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
