@@ -50,6 +50,7 @@ body.dark-terminal {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -59,6 +60,7 @@ body {
   color: var(--ink-body);
   line-height: 1.7;
   overflow-x: hidden;
+  width: 100%;
 }
 
 body::before {
@@ -89,8 +91,9 @@ a {
    ========================================== */
 .app-layout {
   display: grid;
-  grid-template-columns: 270px 1fr;
+  grid-template-columns: 270px minmax(0, 1fr);
   min-height: 100vh;
+  width: 100%;
 }
 
 .pc-sidebar {
@@ -199,7 +202,7 @@ a {
   border-color: var(--blue-core);
 }
 
-/* スマホ専用ヘッダー＆下部タブバー（PC時は非表示） */
+/* スマホ専用要素（PC時は非表示） */
 .mobile-topbar,
 .mobile-bottom-nav,
 .mobile-toc-inline {
@@ -207,6 +210,8 @@ a {
 }
 
 .main-content {
+  min-width: 0;
+  width: 100%;
   padding: 40px 44px 72px;
   max-width: 1120px;
 }
@@ -225,6 +230,7 @@ a {
 .hero-tag-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 10px;
 }
@@ -272,6 +278,7 @@ body.dark-terminal .slash-tag {
 }
 
 .profile-cell {
+  min-width: 0;
   padding: 10px 14px;
   border-right: 1px solid var(--line-light);
 }
@@ -292,6 +299,7 @@ body.dark-terminal .slash-tag {
   font-size: 0.86rem;
   font-weight: 700;
   color: var(--ink-main);
+  word-break: break-word;
 }
 
 /* ==========================================
@@ -299,6 +307,7 @@ body.dark-terminal .slash-tag {
    ========================================== */
 .section-block {
   margin-bottom: 52px;
+  scroll-margin-top: 64px;
 }
 
 .section-head {
@@ -356,6 +365,7 @@ body.dark-terminal .slash-tag {
 }
 
 .lang-card {
+  min-width: 0;
   background: var(--bg-surface);
   border: 1px solid var(--line-light);
   border-top: 3px solid var(--blue-core);
@@ -401,6 +411,10 @@ body.dark-terminal .slash-tag {
   gap: 16px;
 }
 
+.api-group {
+  min-width: 0;
+}
+
 .api-group h4 {
   margin: 0 0 8px;
   font-size: 0.84rem;
@@ -425,7 +439,7 @@ body.dark-terminal .slash-tag {
 }
 
 /* ==========================================
-   02 & 03. 初手シンプルカード（画像・タイトル・制作期間・言語/ライブラリ）
+   02 & 03. 初手シンプルカード
    ========================================== */
 .cards-grid-pc {
   display: grid;
@@ -438,6 +452,7 @@ body.dark-terminal .slash-tag {
 }
 
 .work-tile {
+  min-width: 0;
   background: var(--bg-surface);
   border: 1px solid var(--line-light);
   cursor: pointer;
@@ -448,6 +463,7 @@ body.dark-terminal .slash-tag {
   padding: 0;
   width: 100%;
   font-family: inherit;
+  overflow: hidden;
 }
 
 .work-tile:hover {
@@ -458,6 +474,7 @@ body.dark-terminal .slash-tag {
 
 .tile-thumb {
   position: relative;
+  width: 100%;
   height: 164px;
   background: var(--bg-dark);
   overflow: hidden;
@@ -465,6 +482,7 @@ body.dark-terminal .slash-tag {
   align-items: center;
   justify-content: center;
   border-bottom: 2px solid var(--blue-core);
+  flex-shrink: 0;
 }
 
 .tile-thumb img.thumb-img {
@@ -477,23 +495,25 @@ body.dark-terminal .slash-tag {
 .tile-thumb img.thumb-char {
   height: 92%;
   width: auto;
+  max-width: 100%;
   object-fit: contain;
 }
 
 .tile-thumb-placeholder {
   color: #8fa3c7;
   font-family: var(--font-tech);
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
   text-align: center;
-  padding: 12px;
+  padding: 10px;
+  line-height: 1.4;
 }
 
 .tile-rank-badge {
   position: absolute;
   top: 10px;
   left: 10px;
-  background: var(--bg-dark);
+  background: rgba(15, 21, 34, 0.9);
   color: #ffffff;
   font-family: var(--font-tech);
   font-size: 0.7rem;
@@ -516,6 +536,7 @@ body.dark-terminal .slash-tag {
 }
 
 .tile-body {
+  min-width: 0;
   padding: 16px 18px 18px;
   flex: 1;
   display: flex;
@@ -531,6 +552,7 @@ body.dark-terminal .slash-tag {
   font-weight: 700;
   color: var(--ink-main);
   line-height: 1.35;
+  word-break: break-word;
 }
 
 .tile-meta-row {
@@ -539,6 +561,7 @@ body.dark-terminal .slash-tag {
   color: var(--blue-core);
   font-weight: 700;
   margin-bottom: 8px;
+  word-break: break-word;
 }
 
 .tile-tech-list {
@@ -569,7 +592,7 @@ body.dark-terminal .slash-tag {
 }
 
 /* ==========================================
-   詳細モーダル（PC：中央ウィンドウ / スマホ：下部全画面シート）
+   詳細モーダル
    ========================================== */
 .modal-backdrop {
   position: fixed;
@@ -628,6 +651,7 @@ body.dark-terminal .slash-tag {
   font-weight: 700;
   padding: 4px 12px;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .modal-close:hover {
@@ -705,13 +729,13 @@ body.dark-terminal .slash-tag {
 }
 
 /* ==========================================
-   スマホ版レイアウト（768px以下 OR force-mobile-preview）
-   PC版の左サイドバー＆3列グリッドを廃止し、
-   上下ナビバー＋モバイル専用横長カードリスト＋下から出る全画面シートに変更
+   スマホ版レイアウト（768px以下）
+   実機スマホで絶対にはみ出ないよう min-width: 0 と固定サムネ幅高さを徹底
    ========================================== */
 @media (max-width: 768px) {
   .app-layout {
-    grid-template-columns: 1fr;
+    display: block;
+    width: 100%;
   }
 
   .pc-sidebar {
@@ -729,23 +753,33 @@ body.dark-terminal .slash-tag {
     justify-content: space-between;
     align-items: center;
     border-bottom: 2px solid var(--blue-core);
+    gap: 8px;
   }
 
   .mobile-topbar-title {
     font-family: var(--font-tech);
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .mobile-topbar-btns {
     display: flex;
     gap: 6px;
+    flex-shrink: 0;
   }
 
   .mobile-topbar-btns .sys-btn {
-    padding: 4px 8px;
-    font-size: 0.7rem;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+  }
+
+  /* 実機スマホではPC版切替ボタンは不要なので非表示 */
+  .mobile-topbar-btns .js-view-toggle {
+    display: none;
   }
 
   .mobile-toc-inline {
@@ -759,9 +793,9 @@ body.dark-terminal .slash-tag {
 
   .mobile-toc-inline a {
     display: block;
-    padding: 6px 0;
+    padding: 7px 0;
     border-bottom: 1px dashed var(--line-light);
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     font-weight: 700;
     color: var(--ink-main);
   }
@@ -771,29 +805,43 @@ body.dark-terminal .slash-tag {
   }
 
   .main-content {
-    padding: 18px 14px 84px;
+    padding: 16px 14px 80px;
+    width: 100%;
   }
 
   .hero-panel {
-    padding: 18px 16px;
-    margin-bottom: 20px;
+    padding: 16px 14px;
+    margin-bottom: 18px;
   }
 
   .hero-name {
-    font-size: 1.55rem;
+    font-size: 1.5rem;
+  }
+
+  .hero-lead {
+    font-size: 0.86rem;
   }
 
   .profile-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
 
-  .profile-cell:nth-child(2) {
+  .profile-cell {
     border-right: none;
+    border-bottom: 1px solid var(--line-light);
+    padding: 8px 12px;
   }
 
-  .profile-cell:nth-child(1),
-  .profile-cell:nth-child(2) {
-    border-bottom: 1px solid var(--line-light);
+  .profile-cell:last-child {
+    border-bottom: none;
+  }
+
+  .section-block {
+    margin-bottom: 36px;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
   }
 
   .lang-bars {
@@ -801,11 +849,15 @@ body.dark-terminal .slash-tag {
     gap: 10px;
   }
 
+  .lang-card {
+    padding: 12px;
+  }
+
   .api-groups {
     grid-template-columns: 1fr;
   }
 
-  /* スマホ版の作品カードは「横長ミニサムネ＋右テキスト」のリスト形式に変形！ */
+  /* スマホ版の作品カード：左側100x124固定サムネ＋右側テキストの横長リスト */
   .cards-grid-pc,
   .cards-grid-pc.two-col {
     grid-template-columns: 1fr;
@@ -818,25 +870,31 @@ body.dark-terminal .slash-tag {
   }
 
   .tile-thumb {
-    width: 112px;
-    min-width: 112px;
-    height: auto;
+    width: 104px;
+    min-width: 104px;
+    height: 128px;
     border-bottom: none;
     border-right: 3px solid var(--blue-core);
+    align-self: stretch;
+  }
+
+  .tile-thumb img.thumb-char {
+    height: 118px;
+    width: auto;
   }
 
   .tile-rank-badge {
-    font-size: 0.6rem;
+    font-size: 0.58rem;
     padding: 2px 5px;
-    top: 5px;
-    left: 5px;
+    top: 4px;
+    left: 4px;
   }
 
   .tile-award-ribbon {
-    font-size: 0.58rem;
+    font-size: 0.56rem;
     padding: 2px 5px;
-    bottom: 5px;
-    right: 5px;
+    bottom: 4px;
+    right: 4px;
   }
 
   .tile-body {
@@ -845,13 +903,18 @@ body.dark-terminal .slash-tag {
   }
 
   .tile-title {
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     margin-bottom: 3px;
   }
 
   .tile-meta-row {
-    font-size: 0.7rem;
-    margin-bottom: 4px;
+    font-size: 0.68rem;
+    margin-bottom: 5px;
+  }
+
+  .tile-tech {
+    font-size: 0.64rem;
+    padding: 1px 5px;
   }
 
   .tile-open-hint {
@@ -875,7 +938,7 @@ body.dark-terminal .slash-tag {
   .mobile-bottom-nav a {
     color: #dce6f7;
     text-align: center;
-    padding: 10px 4px;
+    padding: 11px 4px;
     font-size: 0.72rem;
     font-weight: 700;
     border-right: 1px solid #26324a;
@@ -885,21 +948,25 @@ body.dark-terminal .slash-tag {
     border-right: none;
   }
 
-  /* モーダルもスマホでは全画面ボトムシート風 */
+  /* モーダル（スマホ時は下から出るボトムシート） */
   .modal-backdrop {
     padding: 0;
     align-items: flex-end;
   }
 
   .modal-window {
-    max-height: 92vh;
+    max-height: 90vh;
     border-left: none;
     border-right: none;
     border-bottom: none;
   }
 
   .modal-content {
-    padding: 18px 16px 28px;
+    padding: 16px 14px 28px;
+  }
+
+  .modal-title {
+    font-size: 1.25rem;
   }
 }
 
@@ -912,13 +979,13 @@ body.force-mobile-preview {
 }
 
 body.force-mobile-preview .app-layout {
+  display: block;
   max-width: 390px;
   margin: 0 auto;
   min-height: 760px;
   background: var(--bg-canvas);
   border: 6px solid #090d16;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-  grid-template-columns: 1fr;
   position: relative;
 }
 
@@ -941,7 +1008,7 @@ body.force-mobile-preview .mobile-topbar {
 
 body.force-mobile-preview .mobile-topbar-title {
   font-family: var(--font-tech);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
@@ -986,18 +1053,21 @@ body.force-mobile-preview .hero-name {
   font-size: 1.5rem;
 }
 
-body.force-mobile-preview .profile-grid,
+body.force-mobile-preview .profile-grid {
+  grid-template-columns: 1fr;
+}
+
+body.force-mobile-preview .profile-cell {
+  border-right: none;
+  border-bottom: 1px solid var(--line-light);
+}
+
+body.force-mobile-preview .profile-cell:last-child {
+  border-bottom: none;
+}
+
 body.force-mobile-preview .lang-bars {
   grid-template-columns: 1fr 1fr;
-}
-
-body.force-mobile-preview .profile-cell:nth-child(2) {
-  border-right: none;
-}
-
-body.force-mobile-preview .profile-cell:nth-child(1),
-body.force-mobile-preview .profile-cell:nth-child(2) {
-  border-bottom: 1px solid var(--line-light);
 }
 
 body.force-mobile-preview .api-groups,
@@ -1012,11 +1082,16 @@ body.force-mobile-preview .work-tile {
 }
 
 body.force-mobile-preview .tile-thumb {
-  width: 108px;
-  min-width: 108px;
-  height: auto;
+  width: 104px;
+  min-width: 104px;
+  height: 128px;
   border-bottom: none;
   border-right: 3px solid var(--blue-core);
+}
+
+body.force-mobile-preview .tile-thumb img.thumb-char {
+  height: 118px;
+  width: auto;
 }
 
 body.force-mobile-preview .tile-body {
