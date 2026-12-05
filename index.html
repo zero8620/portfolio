@@ -10,7 +10,7 @@
 
 <div class="app-layout">
 
-  <!-- PC版専用：左固定サイドバー（目次3項目＋表示切替） -->
+  <!-- PC版専用：左固定サイドバー（目次3項目＋GitHubリンク＋表示切替） -->
   <aside class="pc-sidebar">
     <div>
       <div class="pc-brand-tag">PORTFOLIO // ARCHIVE</div>
@@ -26,6 +26,7 @@
     </div>
 
     <div class="pc-controls">
+      <a class="sys-btn" href="https://github.com/zero8620" target="_blank" rel="noopener">GitHub // ソースコード一覧 →</a>
       <button class="sys-btn js-view-toggle" type="button">表示切替：スマホ版を見る</button>
       <button class="sys-btn js-theme-toggle" type="button">テーマ切替：ダーク</button>
     </div>
@@ -166,7 +167,7 @@
     </section>
 
     <!-- ==========================================
-         目次 2：制作物（初手は画像・タイトル・制作期間・使用言語/ライブラリのみ）
+         目次 2：制作物
          ========================================== -->
     <section id="sec-works" class="section-block">
       <div class="section-head">
@@ -174,7 +175,7 @@
           <span class="section-index">02 // PERSONAL WORKS</span>
           <h2 class="section-title">制作物</h2>
         </div>
-        <p class="section-note">クリック / タップで内部実装の詳細を表示</p>
+        <p class="section-note">クリック / タップで詳細表示（右下のイプシロンにも質問できます）</p>
       </div>
 
       <div class="cards-grid-pc">
@@ -198,15 +199,15 @@
           </div>
         </button>
 
-        <!-- 02: ワイヤーアクション -->
+        <!-- 02: CHAIN SLASH（ワイヤーアクション） -->
         <button class="work-tile" type="button" data-work-id="wire">
           <div class="tile-thumb">
-            <img class="thumb-img" src="assets/wire_bg.png" alt="ワイヤーアクション" />
+            <img class="thumb-img" src="assets/ss_wire.png" alt="CHAIN SLASH" />
             <span class="tile-rank-badge">♕ QUEEN</span>
           </div>
           <div class="tile-body">
             <div>
-              <h3 class="tile-title">ハイスピード・ワイヤーアクション（仮）</h3>
+              <h3 class="tile-title">CHAIN SLASH（ワイヤーアクション）</h3>
               <div class="tile-meta-row">制作期間：2026年10月 〜 継続中</div>
               <div class="tile-tech-list">
                 <span class="tile-tech">C++</span>
@@ -222,12 +223,12 @@
         <!-- 03: パズル型デッキカードバトル -->
         <button class="work-tile" type="button" data-work-id="card">
           <div class="tile-thumb">
-            <img class="thumb-img" src="assets/card_bg.png" alt="カードバトル" />
+            <img class="thumb-img" src="assets/ss_card.png" alt="パズル型デッキ構築カードバトル" />
             <span class="tile-rank-badge">♗ BISHOP</span>
           </div>
           <div class="tile-body">
             <div>
-              <h3 class="tile-title">パズル型デッキ構築カードバトル（仮）</h3>
+              <h3 class="tile-title">パズル型デッキ構築カードバトル</h3>
               <div class="tile-meta-row">制作期間：2026年8月 〜 2026年11月（完成）</div>
               <div class="tile-tech-list">
                 <span class="tile-tech">C++</span>
@@ -257,13 +258,13 @@
         <!-- 2年次 HEW 銅賞 -->
         <button class="work-tile" type="button" data-work-id="race">
           <div class="tile-thumb">
-            <div class="tile-thumb-placeholder">SCREENSHOT SPACE<br />アニマルレースゲーム</div>
+            <img class="thumb-img" src="assets/ss_race.png" alt="あにまリズム♪" />
             <span class="tile-rank-badge">♘ KNIGHT</span>
             <span class="tile-award-ribbon">2026.03.10 HEW 銅賞</span>
           </div>
           <div class="tile-body">
             <div>
-              <h3 class="tile-title">アニマルレースゲーム（チーム制作）</h3>
+              <h3 class="tile-title">あにまリズム♪（アニマルレース）</h3>
               <div class="tile-meta-row">受賞：2026年3月10日 HEW 銅賞 / 制作：2025年8月〜2026年2月</div>
               <div class="tile-tech-list">
                 <span class="tile-tech">C++</span>
@@ -279,7 +280,7 @@
         <!-- 1年次 HEW 意欲賞 -->
         <button class="work-tile" type="button" data-work-id="tetris">
           <div class="tile-thumb">
-            <div class="tile-thumb-placeholder">SCREENSHOT SPACE<br />モノクロテトリス</div>
+            <img class="thumb-img" src="assets/ss_tetris.png" alt="モノクロテトリス" />
             <span class="tile-rank-badge">♖ ROOK</span>
             <span class="tile-award-ribbon">2025.03.08 HEW 意欲賞</span>
           </div>
@@ -309,7 +310,7 @@
 
 </div>
 
-<!-- 詳細モーダル（クリック/タップで開く） -->
+<!-- 詳細モーダル -->
 <div id="work-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="modal-window">
     <div class="modal-header">
@@ -321,10 +322,7 @@
       <div id="modal-sub" class="modal-sub"></div>
 
       <div class="modal-screenshot-box">
-        <span>SCREENSHOT PLACEHOLDER</span>
-        <div id="modal-ss-hint" style="font-size: 0.84rem; color: var(--ink-muted); margin-top: 4px;">
-          プレイ画面のスクリーンショットをここに追加予定
-        </div>
+        <img id="modal-ss-img" src="" alt="作品スクリーンショット" />
       </div>
 
       <span class="modal-section-label">OVERVIEW // 作品概要</span>
@@ -334,6 +332,40 @@
       <ul id="modal-core-list" class="modal-core-list"></ul>
     </div>
   </div>
+</div>
+
+<!-- ポートフォリオ常駐型イプシロン -->
+<button id="epsilon-fab" class="epsilon-fab" type="button" aria-label="イプシロンに質問する">
+  <img src="assets/epsilon_stand.png" alt="イプシロン" />
+  <div class="epsilon-fab-text">
+    <span class="epsilon-fab-title">イプシロンに質問する</span>
+    <span class="epsilon-fab-sub">LOCAL_MEMORY // GUIDE</span>
+  </div>
+</button>
+
+<div id="epsilon-drawer" class="epsilon-drawer" aria-hidden="true">
+  <div class="epsilon-drawer-head">
+    <span class="epsilon-drawer-title">EPSILON // PORTFOLIO GUIDE</span>
+    <button id="epsilon-close" class="modal-close" type="button">×</button>
+  </div>
+  <div id="epsilon-context" class="epsilon-context-bar">現在の参照：ポートフォリオ全体</div>
+  <div class="epsilon-stage">
+    <div class="epsilon-stage-img">
+      <img id="epsilon-face" src="assets/epsilon_stand.png" alt="イプシロン表情" />
+    </div>
+    <div id="epsilon-reply" class="epsilon-reply-bubble">
+      こんにちは！マスターの案内役、イプシロンです。気になる作品を開いた状態で「面白いところは？」「コアな部分は？」など聞いてみてくださいね！
+    </div>
+  </div>
+  <div class="epsilon-quick-btns">
+    <button class="epsilon-quick-btn" type="button" data-q="このゲームの面白いところは何？">面白いところは？</button>
+    <button class="epsilon-quick-btn" type="button" data-q="コアな仕組みはどう組んでる？">コアな仕組みは？</button>
+    <button class="epsilon-quick-btn" type="button" data-q="苦戦したところはどこ？">苦戦した点は？</button>
+  </div>
+  <form id="epsilon-form" class="epsilon-input-row">
+    <input id="epsilon-input" class="epsilon-input" type="text" placeholder="質問を入力（例：面白いところは？）" autocomplete="off" />
+    <button class="epsilon-send-btn" type="submit">送信</button>
+  </form>
 </div>
 
 <script src="script.js"></script>

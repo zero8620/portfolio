@@ -5,13 +5,14 @@
 
 ---
 
-## 1. 「山田 太郎」を自分の名前に変える
+## 1. 「山田 太郎」や GitHub URL を自分の情報に変える
 `portfolio/index.html` をテキストエディタ（VS Code 等）で開き、`Ctrl + F` で以下を検索して書き換えてください。
 
 1. `<title>山田太郎 // Portfolio</title>`
 2. `<h2 class="pc-brand-name">山田 太郎</h2>`（PC版サイドバー）
 3. `YAMADA TARO // PORTFOLIO`（スマホ版上部バー）
 4. `<h1 class="hero-name">山田 太郎</h1>`（プロフィール見出し）
+5. `https://github.com/zero8620`（自分のGitHubアカウントURLに合わせて変更）
 
 ---
 
