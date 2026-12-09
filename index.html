@@ -3,30 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>山田太郎 // Portfolio</title>
+  <title>伊藤零司 ポートフォリオ</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
 <div class="app-layout">
 
-  <!-- PC版専用：左固定サイドバー（目次3項目＋GitHubリンク＋表示切替） -->
+  <!-- PC版専用：上下スクロールに追従する左固定サイドバー -->
   <aside class="pc-sidebar">
     <div>
-      <div class="pc-brand-tag">PORTFOLIO // ARCHIVE</div>
-      <h2 class="pc-brand-name">山田 太郎</h2>
-      <p class="pc-brand-sub">HAL東京 ゲーム4年制<br />プログラミング専攻 3年（2028年3月卒）</p>
+      <h2 class="pc-brand-name">伊藤 零司</h2>
+      <p class="pc-brand-sub">HAL東京 ゲーム4年制<br />プログラミング専攻 3年（2028年3月卒予定）</p>
 
-      <div class="pc-toc-title">INDEX // 目次</div>
+      <div class="pc-toc-title">目次</div>
       <nav class="pc-nav">
-        <a href="#sec-skills"><span class="pc-nav-num">01</span> 使用言語・API / ライブラリ</a>
-        <a href="#sec-works"><span class="pc-nav-num">02</span> 制作物</a>
-        <a href="#sec-awards"><span class="pc-nav-num">03</span> 受賞作品と受賞タイミング</a>
+        <a href="#sec-skills"><span class="pc-nav-num">1.</span> 使用言語、使用API、ライブラリ</a>
+        <a href="#sec-works"><span class="pc-nav-num">2.</span> 制作物</a>
+        <a href="#sec-awards"><span class="pc-nav-num">3.</span> 受賞作品と受賞タイミング</a>
       </nav>
     </div>
 
     <div class="pc-controls">
-      <a class="sys-btn" href="https://github.com/zero8620" target="_blank" rel="noopener">GitHub // ソースコード一覧 →</a>
+      <a class="sys-btn" href="https://github.com/zero8620" target="_blank" rel="noopener">GitHub ソースコード一覧</a>
       <button class="sys-btn js-view-toggle" type="button">表示切替：スマホ版を見る</button>
       <button class="sys-btn js-theme-toggle" type="button">テーマ切替：ダーク</button>
     </div>
@@ -34,7 +33,7 @@
 
   <!-- スマホ版専用：上部コンパクトバー -->
   <header class="mobile-topbar">
-    <span class="mobile-topbar-title">YAMADA TARO // PORTFOLIO</span>
+    <span class="mobile-topbar-title">伊藤零司 ポートフォリオ</span>
     <div class="mobile-topbar-btns">
       <button class="sys-btn js-view-toggle" type="button">PC版へ</button>
       <button class="sys-btn js-theme-toggle" type="button">反転</button>
@@ -44,13 +43,10 @@
   <!-- メイン領域 -->
   <main class="main-content">
 
-    <!-- 自己紹介 -->
+    <!-- 自己紹介 ＆ 自己開示 -->
     <section class="hero-panel">
-      <div class="hero-tag-row">
-        <span class="slash-tag">PROFILE</span>
-        <span class="role-sub">GAME PROGRAMMER / SOFTWARE ENGINEER</span>
-      </div>
-      <h1 class="hero-name">山田 太郎</h1>
+      <div class="hero-role">ゲームプログラマー / アプリケーションエンジニア志望</div>
+      <h1 class="hero-name">伊藤 零司</h1>
       <p class="hero-lead">
         HAL東京 ゲーム4年制ゲーム制作コース プログラミング専攻 3年生（2028年3月卒業予定）。<br />
         ゲームエンジンに依存しない C++ / DirectX 11 の低レイヤー基盤・物理制御と、C# / .NET MAUI によるマルチプラットフォーム対話アプリの設計・実装を行っています。
@@ -58,42 +54,58 @@
 
       <div class="profile-grid">
         <div class="profile-cell">
-          <span class="profile-label">SCHOOL</span>
+          <span class="profile-label">所属</span>
           <span class="profile-val">HAL東京（4年制）</span>
         </div>
         <div class="profile-cell">
-          <span class="profile-label">MAJOR / GRADE</span>
+          <span class="profile-label">専攻・学年</span>
           <span class="profile-val">プログラミング専攻 3年</span>
         </div>
         <div class="profile-cell">
-          <span class="profile-label">GRADUATION</span>
+          <span class="profile-label">卒業予定</span>
           <span class="profile-val">2028年3月 卒業予定</span>
         </div>
         <div class="profile-cell">
-          <span class="profile-label">HEW AWARDS</span>
-          <span class="profile-val">意欲賞(1年) / 銅賞(2年)</span>
+          <span class="profile-label">学内受賞歴</span>
+          <span class="profile-val">HEW 意欲賞(1年) / 銅賞(2年)</span>
+        </div>
+      </div>
+
+      <!-- 人間味・自己開示 -->
+      <div class="personal-box">
+        <h2 class="personal-title">パーソナルメモ（自己開示）</h2>
+        <div class="personal-grid">
+          <div class="personal-item">
+            <strong>好きな食べ物/飲み物</strong>
+            <span>グミ（硬ければ固いほどいい）鶏肉料理/エナドリ、ゼリー飲料。ドロリッチが大好きでした...</span>
+          </div>
+          <div class="personal-item">
+            <strong>最近の好きな作品</strong>
+            <span>アニメなら『ノーゲーム・ノーライフ』『Fateシリーズ』ゲームなら『リバースブルー×リバースエンド』『＃コンパス』</span>
+          </div>
+          <div class="personal-item">
+            <strong>制作スタンス</strong>
+            <span>最初は既製の仕組み、模倣から入り、そこから自分らしくコードを書き換えていく感じですかね？</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- スマホ版専用：インライン目次（3項目） -->
+    <!-- スマホ版専用：インライン目次 -->
     <nav class="mobile-toc-inline" aria-label="目次">
-      <div class="pc-toc-title" style="color: var(--blue-core); border-color: var(--line-light);">INDEX // 目次</div>
+      <div class="pc-toc-title" style="color: var(--ink-main); border-color: var(--line-light);">目次</div>
       <a href="#sec-skills">1. 使用言語、使用API、ライブラリ</a>
       <a href="#sec-works">2. 制作物（タップで詳細）</a>
       <a href="#sec-awards">3. 受賞作品と受賞タイミング</a>
     </nav>
 
     <!-- ==========================================
-         目次 1：使用言語、使用API、ライブラリ
+         1. 使用言語、使用API、ライブラリ
          ========================================== -->
     <section id="sec-skills" class="section-block">
       <div class="section-head">
-        <div>
-          <span class="section-index">01 // LANGUAGES, APIs &amp; LIBRARIES</span>
-          <h2 class="section-title">使用言語・使用API・ライブラリ</h2>
-        </div>
-        <p class="section-note">プロジェクト実装に基づく経験年数と使用技術</p>
+        <h2 class="section-title">1. 使用言語、使用API、ライブラリ</h2>
+        <p class="section-note">これまでの制作で使用してきた技術と経験年数</p>
       </div>
 
       <div class="lang-bars">
@@ -130,7 +142,7 @@
       <div class="api-box">
         <div class="api-groups">
           <div class="api-group">
-            <h4>Graphics / Audio (C++)</h4>
+            <h4>グラフィックス / サウンド (C++)</h4>
             <div class="api-tags">
               <span class="api-tag">Direct3D 11</span>
               <span class="api-tag">Direct2D / DirectWrite</span>
@@ -143,7 +155,7 @@
             </div>
           </div>
           <div class="api-group">
-            <h4>App / Framework (C#)</h4>
+            <h4>アプリ / フレームワーク (C#)</h4>
             <div class="api-tags">
               <span class="api-tag">.NET 9</span>
               <span class="api-tag">.NET MAUI</span>
@@ -152,7 +164,7 @@
             </div>
           </div>
           <div class="api-group">
-            <h4>System / 3D Asset / Console</h4>
+            <h4>システム / アセット読込 / コンソール</h4>
             <div class="api-tags">
               <span class="api-tag">Win32 API</span>
               <span class="api-tag">Assimp</span>
@@ -167,15 +179,12 @@
     </section>
 
     <!-- ==========================================
-         目次 2：制作物
+         2. 制作物
          ========================================== -->
     <section id="sec-works" class="section-block">
       <div class="section-head">
-        <div>
-          <span class="section-index">02 // PERSONAL WORKS</span>
-          <h2 class="section-title">制作物</h2>
-        </div>
-        <p class="section-note">クリック / タップで詳細表示（右下のイプシロンにも質問できます）</p>
+        <h2 class="section-title">2. 制作物</h2>
+        <p class="section-note">クリック / タップで詳細（動画・制作背景・コア実装）を表示</p>
       </div>
 
       <div class="cards-grid-pc">
@@ -183,7 +192,6 @@
         <button class="work-tile" type="button" data-work-id="epsilon">
           <div class="tile-thumb">
             <img class="thumb-char" src="assets/epsilon_stand.png" alt="イプシロン" />
-            <span class="tile-rank-badge">♔ KING</span>
           </div>
           <div class="tile-body">
             <div>
@@ -195,15 +203,14 @@
                 <span class="tile-tech">XAML</span>
               </div>
             </div>
-            <div class="tile-open-hint"><span>DETAIL / コア実装を見る</span><span>→</span></div>
+            <div class="tile-open-hint"><span>詳細を見る</span><span>→</span></div>
           </div>
         </button>
 
-        <!-- 02: CHAIN SLASH（ワイヤーアクション） -->
+        <!-- 02: CHAIN SLASH -->
         <button class="work-tile" type="button" data-work-id="wire">
           <div class="tile-thumb">
             <img class="thumb-img" src="assets/ss_wire.png" alt="CHAIN SLASH" />
-            <span class="tile-rank-badge">♕ QUEEN</span>
           </div>
           <div class="tile-body">
             <div>
@@ -216,7 +223,7 @@
                 <span class="tile-tech">XAudio2</span>
               </div>
             </div>
-            <div class="tile-open-hint"><span>DETAIL / コア実装を見る</span><span>→</span></div>
+            <div class="tile-open-hint"><span>詳細を見る</span><span>→</span></div>
           </div>
         </button>
 
@@ -224,7 +231,6 @@
         <button class="work-tile" type="button" data-work-id="card">
           <div class="tile-thumb">
             <img class="thumb-img" src="assets/ss_card.png" alt="パズル型デッキ構築カードバトル" />
-            <span class="tile-rank-badge">♗ BISHOP</span>
           </div>
           <div class="tile-body">
             <div>
@@ -236,21 +242,18 @@
                 <span class="tile-tech">GDI+</span>
               </div>
             </div>
-            <div class="tile-open-hint"><span>DETAIL / コア実装を見る</span><span>→</span></div>
+            <div class="tile-open-hint"><span>詳細を見る</span><span>→</span></div>
           </div>
         </button>
       </div>
     </section>
 
     <!-- ==========================================
-         目次 3：受賞作品と受賞タイミング
+         3. 受賞作品と受賞タイミング
          ========================================== -->
     <section id="sec-awards" class="section-block">
       <div class="section-head">
-        <div>
-          <span class="section-index">03 // AWARDS &amp; TIMELINE</span>
-          <h2 class="section-title">受賞作品と受賞タイミング</h2>
-        </div>
+        <h2 class="section-title">3. 受賞作品と受賞タイミング</h2>
         <p class="section-note">クリック / タップで担当範囲・コア実装の詳細を表示</p>
       </div>
 
@@ -259,13 +262,12 @@
         <button class="work-tile" type="button" data-work-id="race">
           <div class="tile-thumb">
             <img class="thumb-img" src="assets/ss_race.png" alt="あにまリズム♪" />
-            <span class="tile-rank-badge">♘ KNIGHT</span>
-            <span class="tile-award-ribbon">2026.03.10 HEW 銅賞</span>
+            <span class="tile-award-ribbon">2026年3月10日 HEW 銅賞</span>
           </div>
           <div class="tile-body">
             <div>
               <h3 class="tile-title">あにまリズム♪（アニマルレース）</h3>
-              <div class="tile-meta-row">受賞：2026年3月10日 HEW 銅賞 / 制作：2025年8月〜2026年2月</div>
+              <div class="tile-meta-row">制作期間：2025年8月ごろ 〜 2026年2月ごろ（チーム制作）</div>
               <div class="tile-tech-list">
                 <span class="tile-tech">C++</span>
                 <span class="tile-tech">DirectX 11</span>
@@ -273,7 +275,7 @@
                 <span class="tile-tech">DirectXMath</span>
               </div>
             </div>
-            <div class="tile-open-hint"><span>DETAIL / 担当箇所・実装を見る</span><span>→</span></div>
+            <div class="tile-open-hint"><span>詳細を見る</span><span>→</span></div>
           </div>
         </button>
 
@@ -281,19 +283,18 @@
         <button class="work-tile" type="button" data-work-id="tetris">
           <div class="tile-thumb">
             <img class="thumb-img" src="assets/ss_tetris.png" alt="モノクロテトリス" />
-            <span class="tile-rank-badge">♖ ROOK</span>
-            <span class="tile-award-ribbon">2025.03.08 HEW 意欲賞</span>
+            <span class="tile-award-ribbon">2025年3月8日 HEW 意欲賞</span>
           </div>
           <div class="tile-body">
             <div>
               <h3 class="tile-title">モノクロテトリス（個人制作）</h3>
-              <div class="tile-meta-row">受賞：2025年3月8日 HEW 意欲賞 / 制作：約3ヶ月</div>
+              <div class="tile-meta-row">制作期間：約3ヶ月（1年次）</div>
               <div class="tile-tech-list">
                 <span class="tile-tech">C++</span>
                 <span class="tile-tech">conioex.h</span>
               </div>
             </div>
-            <div class="tile-open-hint"><span>DETAIL / コア実装を見る</span><span>→</span></div>
+            <div class="tile-open-hint"><span>詳細を見る</span><span>→</span></div>
           </div>
         </button>
       </div>
@@ -310,60 +311,77 @@
 
 </div>
 
-<!-- 詳細モーダル -->
+<!-- 詳細モーダル（Steam風スライドショー＋制作背景＋コア実装） -->
 <div id="work-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="modal-window">
     <div class="modal-header">
-      <span id="modal-code" class="modal-code">SCRIPT // DETAIL</span>
-      <button id="modal-close" class="modal-close" type="button">CLOSE [×]</button>
+      <span id="modal-code" class="modal-code">作品詳細</span>
+      <button id="modal-close" class="modal-close" type="button">閉じる</button>
     </div>
     <div class="modal-content">
       <h3 id="modal-title" class="modal-title"></h3>
       <div id="modal-sub" class="modal-sub"></div>
 
-      <div class="modal-screenshot-box">
-        <img id="modal-ss-img" src="" alt="作品スクリーンショット" />
+      <!-- 定量スペック表 -->
+      <div id="modal-spec-grid" class="modal-spec-grid"></div>
+
+      <!-- Steam風メディアギャラリー（先頭が動画枠＋サムネ切替） -->
+      <div class="steam-gallery">
+        <div id="gallery-stage" class="gallery-stage"></div>
+        <div id="gallery-thumbs" class="gallery-thumbs"></div>
       </div>
 
-      <span class="modal-section-label">OVERVIEW // 作品概要</span>
+      <span class="modal-section-label">制作背景（なぜ作ろうと思ったのか）</span>
+      <p id="modal-background" class="modal-overview"></p>
+
+      <span class="modal-section-label">設計・処理構造</span>
+      <div id="modal-diagram-box" class="modal-diagram-box"></div>
+
+      <span class="modal-section-label">作品概要</span>
       <p id="modal-overview" class="modal-overview"></p>
 
-      <span class="modal-section-label">CORE IMPLEMENTATION // コア内部実装・苦心した設計</span>
+      <span class="modal-section-label">コア内部実装・設計</span>
       <ul id="modal-core-list" class="modal-core-list"></ul>
+
+      <!-- 折りたたみ式 核心コード（見たいエンジニア向け） -->
+      <details id="modal-code-details" class="code-details">
+        <summary class="code-summary">核心部分のコードを見る（クリックで展開）</summary>
+        <div class="code-box">
+          <div id="modal-code-file" class="code-box-file"></div>
+          <pre><code id="modal-code-body"></code></pre>
+        </div>
+      </details>
     </div>
   </div>
 </div>
 
-<!-- ポートフォリオ常駐型イプシロン -->
+<!-- ポートフォリオ常駐型イプシロン（PC版 1.6倍サイズ） -->
 <button id="epsilon-fab" class="epsilon-fab" type="button" aria-label="イプシロンに質問する">
   <img src="assets/epsilon_stand.png" alt="イプシロン" />
   <div class="epsilon-fab-text">
     <span class="epsilon-fab-title">イプシロンに質問する</span>
-    <span class="epsilon-fab-sub">LOCAL_MEMORY // GUIDE</span>
+    <span class="epsilon-fab-sub">作品案内・メモリーガイド</span>
   </div>
 </button>
 
 <div id="epsilon-drawer" class="epsilon-drawer" aria-hidden="true">
   <div class="epsilon-drawer-head">
-    <span class="epsilon-drawer-title">EPSILON // PORTFOLIO GUIDE</span>
+    <span class="epsilon-drawer-title">イプシロン（ポートフォリオ案内）</span>
     <button id="epsilon-close" class="modal-close" type="button">×</button>
   </div>
   <div id="epsilon-context" class="epsilon-context-bar">現在の参照：ポートフォリオ全体</div>
+  <div id="epsilon-trace" class="epsilon-trace-bar">[思考ログ] 意図: 待機中 | 感情: おだやか | 参照: 全体メモリー</div>
   <div class="epsilon-stage">
     <div class="epsilon-stage-img">
       <img id="epsilon-face" src="assets/epsilon_stand.png" alt="イプシロン表情" />
     </div>
     <div id="epsilon-reply" class="epsilon-reply-bubble">
-      こんにちは！マスターの案内役、イプシロンです。気になる作品を開いた状態で「面白いところは？」「コアな部分は？」など聞いてみてくださいね！
+      こんにちは！マスターの作品案内をしているイプシロンです。「一番頑張った作品」などの作品案内はもちろん、「君は何者？」「マスターはどんな人？」といった雑談にもお答えできますよ！
     </div>
   </div>
-  <div class="epsilon-quick-btns">
-    <button class="epsilon-quick-btn" type="button" data-q="このゲームの面白いところは何？">面白いところは？</button>
-    <button class="epsilon-quick-btn" type="button" data-q="コアな仕組みはどう組んでる？">コアな仕組みは？</button>
-    <button class="epsilon-quick-btn" type="button" data-q="苦戦したところはどこ？">苦戦した点は？</button>
-  </div>
+  <div id="epsilon-quick-btns" class="epsilon-quick-btns"></div>
   <form id="epsilon-form" class="epsilon-input-row">
-    <input id="epsilon-input" class="epsilon-input" type="text" placeholder="質問を入力（例：面白いところは？）" autocomplete="off" />
+    <input id="epsilon-input" class="epsilon-input" type="text" placeholder="質問や雑談を入力（例：君は何？ / 眠い）" autocomplete="off" />
     <button class="epsilon-send-btn" type="submit">送信</button>
   </form>
 </div>
