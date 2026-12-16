@@ -1,4 +1,4 @@
-const workDetails = {
+﻿const workDetails = {
   epsilon: {
     code: "個人制作（最注力作品）",
     title: "INSPACE Assistant（イプシロン）",
@@ -61,9 +61,9 @@ const workDetails = {
     sub: "制作期間：2026年10月 〜 継続中 | C++ / HLSL / Direct3D 11 / Direct2D / XAudio2",
     specs: [
       { label: "制作形態", value: "個人制作（100%）" },
-      { label: "コード規模", value: "約 5,860 行" },
-      { label: "基盤", value: "DirectX 11（エンジン不使用）" },
-      { label: "主要演算", value: "張力拘束 / Raycast" }
+      { label: "コード規模", value: "約 11,170 行" },
+      { label: "ボリューム", value: "全3フロア / 武器4種 / HLSL" },
+      { label: "主要演算", value: "水面波動反射 / 張力拘束" }
     ],
     media: [
       { type: "video", src: "assets/video_wire.mp4", label: "プレイ動画" },
@@ -82,31 +82,24 @@ const workDetails = {
     overview:
       "ゲームエンジンを使用せず、Direct3D 11による描画・HLSLシェーダー・XAudio2サウンド基盤から自作した2Dアクション。地形・敵・敵弾のすべてをワイヤーの起点に変え、高速移動と斬撃を繋ぐ手触りを追求しています。",
     cores: [
-      "<strong>優先度付きソフトロック照準補正：</strong>敵 → 設置杭槍アンカー → ステージアンカー → 敵弾の優先順で法線距離・コサイン角・ステージレイキャストを判定し、高速移動中でも狙った対象へ吸いつく照準補正を実装。",
-      "<strong>対象別チェーン状態遷移 ＆ 張力拘束：</strong>地形フック時は振り子拘束（ApplyRopeConstraint）で接線速度へ変換し、敵フック時はジップ斬り接近、敵弾フック時はバッシュ弾き返しへと状態遷移。",
-      "<strong>ゲームフィール制御：</strong>滞空中のバレットタイム（スローモーション演算）、ヒットストップフレーム制御、武器切り替え攻撃、コンボタイマーを連動させて緩急ある操作感を構築。",
-      "<strong>プロシージャル・スケルトン描画：</strong>連番スプライトに頼らず、移動・滞空・斬撃状態から関節座標を毎フレーム算出する棒人間ポーズ制御と速度追従スカーフを実装。"
+      "<strong>HLSL水面反射 ＆ 1次元波動シミュレーション：</strong>オフスクリーンレンダーターゲットへシーンを描画後、161列の波動配列をテクスチャ化し、カスタムシェーダー（waterPS.hlsl）でフレネル反射・波紋歪み・雨粒の水輪をリアルタイム合成。",
+      "<strong>優先度付きソフトロック ＆ 対象別チェーン制御：</strong>敵 → 設置杭槍 → ステージアンカー → 敵弾の順でRaycast照準補正を行い、地形フック時は張力拘束（ApplyRopeConstraint）、敵はジップ斬り、敵弾はバッシュへ遷移。",
+      "<strong>3フロア構成 ＆ チェックポイント／BGM連携：</strong>全3階層ステージ・チェックポイント再挑戦・ボス戦遷移・タイトル/ステージ/ボスBGMの切替と、バレットタイム・ヒットストップ等のゲームフィール制御を実装。",
+      "<strong>布ノード物理 ＆ プロシージャル描画：</strong>連番スプライトに頼らず関節座標を計算する棒人間ポーズ（StickmanPose）と、雨・火花パーティクル・布物理スカーフ（ClothNode）を描画。"
     ],
-    codeFile: "src/Game/Chain.cpp",
-    codeBody: `EnemyBase* target = FindSoftLockEnemy(origin, aimDir, stage, enemies);
-if (target != nullptr)
-{
-    m_dir = (target->pos - origin).Normalized();
-    m_currentMaxRange = target->IsMarked() ? (MAX_RANGE * 1.85f) : MAX_RANGE;
-    return;
-}
-if (CanSoftLockCustomAnchor(origin, aimDir, stage, customAnchorPos))
-{
-    m_dir = (*customAnchorPos - origin).Normalized();
-    m_currentMaxRange = 2200.0f;
-    return;
-}`,
+    codeFile: "assets/waterPS.hlsl & Game/Chain.cpp",
+    codeBody: `// waterPS.hlsl : 波動テクスチャによる水面フレネル反射・波紋歪み
+float slope = clamp((hR - hL) * 2.5f, -0.15f, 0.15f);
+float distortX = clamp(slope * 0.025f + ripple * (0.4f + depthFade * 0.8f), -0.009f, 0.009f);
+float3 reflCol = g_SceneTex.Sample(g_Sampler, float2(clamp(uv.x + distortX, 0.002f, 0.998f), reflY)).rgb;
+float fresnel = lerp(0.72f, 0.25f, depthFade);
+float3 color = lerp(deepWater, reflCol * float3(0.84f, 0.86f, 0.95f), fresnel);`,
     memory: {
-      fun: "このゲームのコアな要素は『地形・敵・敵弾のすべてに刺さるワイヤーと、空中のバレットタイム』です！スロー演出から一気に敵や敵弾へ斬り込んでいく高速アクションの爽快感に面白さをつぎ込んでいます！",
+      fun: "このゲームのコアな要素は『地形・敵・敵弾のすべてに刺さるワイヤーと、空中のバレットタイム』です！さらに最近はタイトル画面にHLSLの水面反射シェーダーや雨・スカーフ物理も入れて、雰囲気ごと一新したんですよ！",
       bg: "ゲームエンジンを使わず、自分の数式とDirectX 11基盤だけでどこまで気持ちいいハイスピードアクションが作れるか挑戦したくて作り始めました。",
-      core: "コアな仕組みは、対象別の優先度付きソフトロック照準と、振り子運動をアクション向けに補正したロープ張力拘束（ApplyRopeConstraint）です。",
-      hard: "物理法則通りに速度を拘束するだけだと勢いが死んでしまうため、アクションとしての『気持ちいい速度変換』と、レイキャストによる壁貫通防止の両立に一番頭を使いました。",
-      deep: "キャラクターの描画も連番画像ではなく、頭・肩・肘・膝の関節座標を毎フレーム計算するプロシージャルな棒人間（StickmanPose）で動かしているんですよ！"
+      core: "コアな仕組みは、対象別の優先度付きソフトロック照準・ロープ張力拘束に加え、オフスクリーン描画と161列の波動テクスチャを使ったHLSL水面反射シェーダー（TitleWater）です。",
+      hard: "物理法則通りに速度を拘束するだけだと勢いが死んでしまうため『気持ちいい速度変換』に頭を使ったのと、水面反射がキツすぎず自然に揺らぐフレネル係数・歪み量の調整にこだわりました。",
+      deep: "コード規模も約11,170行まで成長して、今は全3フロア構成・チェックポイント制・4種の武器（剣/双爪/槍/投げナイフ）とBGM切替までしっかり組み込まれているんですよ！"
     }
   },
   card: {
@@ -489,7 +482,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (/コード量|何行|規模|ボリューム/.test(q)) {
       setEpsilonState(
-        "個人制作の主力3作品（イプシロン・CHAIN SLASH・カードバトル）だけでも、合計で約17,500行以上のコードを書いているんですよ！",
+        "個人制作の主力3作品（イプシロン・CHAIN SLASH・カードバトル）だけでも、合計で約22,800行以上のコードを書いているんですよ！",
         "cheer",
         `[思考ログ] 意図: 実装規模(CodeScale) | 参照: 全プロジェクト集計`
       );
