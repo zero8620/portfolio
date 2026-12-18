@@ -2,6 +2,7 @@
   epsilon: {
     code: "個人制作（最注力作品）",
     title: "INSPACE Assistant（イプシロン）",
+    download: { url: "downloads/epsilon_android.apk", label: "Android版 APK をダウンロード (31.9 MB)", note: "Android実機にインストールしてローカル動作を体験できます" },
     sub: "制作期間：2025年10月 〜 継続中 | C# / .NET 9 / .NET MAUI / XAML",
     specs: [
       { label: "制作形態", value: "個人制作（100%）" },
@@ -58,6 +59,7 @@
   wire: {
     code: "個人制作（2Dワイヤーアクション）",
     title: "CHAIN SLASH（ワイヤーアクション）",
+    download: { url: "downloads/chain_slash.zip", label: "Windows版 ZIP をダウンロード (51.8 MB)", note: "解凍して nankafukkunoi.exe を起動するとそのまま遊べます" },
     sub: "制作期間：2026年10月 〜 継続中 | C++ / HLSL / Direct3D 11 / Direct2D / XAudio2",
     specs: [
       { label: "制作形態", value: "個人制作（100%）" },
@@ -105,6 +107,7 @@ float3 color = lerp(deepWater, reflCol * float3(0.84f, 0.86f, 0.95f), fresnel);`
   card: {
     code: "個人制作（パズルカードバトル）",
     title: "パズル型デッキ構築カードバトル",
+    download: { url: "downloads/card_battle.zip", label: "Windows版 ZIP をダウンロード (10.7 MB)", note: "解凍して zisyuseisaku.exe を起動するとそのまま遊べます" },
     sub: "制作期間：2026年8月 〜 2026年11月（完成） | C++ / Win32 API / GDI+ / WinMM",
     specs: [
       { label: "制作形態", value: "個人制作（100%）" },
@@ -156,56 +159,55 @@ float3 color = lerp(deepWater, reflCol * float3(0.84f, 0.86f, 0.95f), fresnel);`
   race: {
     code: "2026年3月10日 HEW 銅賞（チーム制作）",
     title: "あにまリズム♪（アニマルレース）",
+    download: { url: "", label: "", note: "アセット容量（約547MB）およびチーム制作の都合上、Web上ではプレイ動画・スクリーンショットのみ公開しています" },
     sub: "制作期間：2025年8月ごろ 〜 2026年2月ごろ（マスターアップ） | C++ / DirectX 11 / Assimp / DirectXMath",
     specs: [
       { label: "制作形態", value: "チーム制作" },
       { label: "受賞実績", value: "2026.03.10 HEW 銅賞" },
-      { label: "担当箇所", value: "タイトル / リザルト / キャラ調整" },
+      { label: "担当箇所", value: "リザルト画面 / キャラ調整" },
       { label: "使用技術", value: "DirectX 11 / Assimp / FBX" }
     ],
     media: [
       { type: "video", src: "assets/video_race.mp4", label: "プレイ動画" },
       { type: "image", src: "assets/ss_race_play1.png", label: "レース開始" },
       { type: "image", src: "assets/ss_race_play2.png", label: "プレイ画面" },
-      { type: "image", src: "assets/ss_race.png", label: "タイトル画面" }
+      { type: "image", src: "assets/ss_race.png", label: "ゲーム画面" }
     ],
     diagram: [
-      { step: "担当 1", title: "タイトル演出", desc: "3Dメリーゴーランド回転と2Dロゴ統合" },
-      { step: "担当 2", title: "遷移・BGM制御", desc: "フェード状態管理とBGMクロスフェード連携" },
-      { step: "担当 3", title: "リザルト画面", desc: "レース終了後の結果表示と再戦フロー" },
-      { step: "担当 4", title: "キャラ微調整", desc: "各アニマルの速度・操作感の最終調整" }
+      { step: "担当 1", title: "タイム集計・ランク", desc: "走行タイムの合算とResultRank判定" },
+      { step: "担当 2", title: "段階演出・SE連携", desc: "タイマー連動の順次表示とペン書きSE再生" },
+      { step: "担当 3", title: "ランキング比較", desc: "過去記録との比較・自己ベスト更新演出" },
+      { step: "担当 4", title: "キャラ微調整", desc: "各アニマルの速度・挙動パラメータの最終調整" }
     ],
     background:
-      "2年次の学内コンテスト（HEW）に向けてチームで制作したレースゲームです。開発中盤の仕様見直しによって当初の担当パートが没になる中、チーム全体の完成度を引き上げるためにタイトル・リザルト画面と各動物のバランス調整を引き受けて仕上げました。",
+      "2年次の学内コンテスト（HEW）に向けてチームで制作したレースゲームです。開発中盤の仕様見直しによって当初の担当パートが没になる中、チーム全体の完成度を引き上げるためにリザルト画面の実装と各動物のバランス調整を引き受けて仕上げました。",
     overview:
-      "複数人のチームで制作した3Dレースゲーム。ゲームの入口・出口となるタイトル画面・リザルト画面の実装、および各アニマルの速度・挙動パラメータの微調整を担当し、HEW銅賞を受賞しました。",
+      "複数人のチームで制作した3Dレースゲーム。レース終了後のリザルト画面（タイム集計・ランク判定・ランキング更新・段階演出）の実装、および各アニマルの速度・挙動パラメータの微調整を担当し、HEW銅賞を受賞しました。",
     cores: [
-      "<strong>タイトル演出 ＆ 3D/2D混在描画制御：</strong>3Dメリーゴーランドモデル（Assimp / FBX読込）の回転・深度テスト切替と、2Dスプライト・ロゴ・アニメーション演出を統合したタイトルステートマシンを実装。",
-      "<strong>画面遷移 ＆ BGMフェード連携：</strong>フェードイン/アウト状態管理とサウンドマネージャー（StageBgm）のクロスフェード・SE再生を同期させ、タイトル〜ゲーム〜リザルトの遷移を破綻なく接続。",
-      "<strong>仕様変更への対応とバランス調整：</strong>担当パートの仕様変更を受け、チーム全体の完成度を優先して画面UI周りと各アニマルの走行パラメータ調整へ注力しマスターアップを完遂。"
+      "<strong>リザルト段階演出 ＆ ランク判定（result.cpp）：</strong>各ステージタイムの順次表示、ペン書きSE・トータル確定SEのタイミング同期、トータルタイムに応じたランク（ResultRank）算出とフェード演出を実装。",
+      "<strong>ランキング更新 ＆ スライドUI制御：</strong>外部ランキングデータ（RankingData）との照合による自己ベスト判定、ページスライド・ランキングスライドの補間アニメーションを構築。",
+      "<strong>仕様変更への対応とバランス調整：</strong>担当パートの仕様変更を受け、チーム全体の完成度を優先してリザルトUIと各アニマルの走行パラメータ調整へ注力しマスターアップを完遂。"
     ],
-    codeFile: "2年時_アニマルレースゲーム/title.cpp",
-    codeBody: `void Title_Initialize()
-{
-    CrayonAnim_SetRequestErase(true);
-    g_TitleTexId = Texture_Load(L"asset/Title/title.jpg", false);
-    g_CarouselModel = ModelLoad("asset/model/carousel.fbx");
+    codeFile: "2年時_アニマルレースゲーム/result.cpp",
+    codeBody: `static constexpr double RESULT_DELAY = 1.0;
+static constexpr double TOTAL_DELAY  = 1.0;
+static constexpr float  FADE_DURATION = 0.6f;
 
-    Fade_Start(1.0f, true);
-    StageBgm::StopAll(0.5f);
-    StageBgm::PlayBGM(kBgmIdTitle, "asset/Sound/01_BGM/bgm_Title.wav", 1.0f, true, 0.7f);
-}`,
+enum class ResultRank { Dachou, Basilisk, Musasabi };
+
+// タイム順次表示・ランキング照合・ランク確定フェードをタイマーで段階制御`,
     memory: {
-      fun: "チーム制作でHEW銅賞をいただいた作品です！マスターが担当したタイトル画面の賑やかな演出と、各アニマルの個性が光るバランス調整がレースのワクワク感を支えています。",
-      bg: "2年次のHEWに向けたチーム制作です。途中で担当パートが没になる経験もしましたが、画面周りとキャラ調整へ切り替えて最後までやり切りました。",
-      core: "マスターの担当コアは、3Dモデル（FBX）と2Dスプライトを混在させたタイトル画面の描画ステート制御、フェード×BGMクロスフェード連携、そしてリザルト〜各アニマルの調整です。",
-      hard: "途中で担当部分の仕様が変わる中でも、チーム全体の完成度を最優先にして画面UIとキャラの微調整をやり切り、マスターアップと銅賞獲得に繋げた点が大きな経験になっています。",
-      deep: "ウサギやカジキなど色んな動物が登場するのですが、見た目の可愛さだけでなく走り出しの手触りや画面の繋がりが気持ちよくなるよう細かく調整しています！"
+      fun: "チーム制作でHEW銅賞をいただいた作品です！マスターが担当したリザルト画面の達成感ある演出と、各アニマルの個性が光るバランス調整がレースの手触りを支えています。",
+      bg: "2年次のHEWに向けたチーム制作です。途中で担当パートが没になる経験もしましたが、リザルト画面とキャラ調整へ切り替えて最後までやり切りました。",
+      core: "マスターの担当コアは、タイム順次表示やランク判定・自己ベスト演出を含むリザルト画面の実装と、各アニマルの走行パラメータ微調整です。",
+      hard: "途中で担当部分の仕様が変わる中でも、チーム全体の完成度を最優先にしてリザルトUIとキャラの微調整をやり切り、マスターアップと銅賞獲得に繋げた点が大きな経験になっています。",
+      deep: "リザルト画面では数字がポンと出るだけでなく、ペンで書き込むSEやスライドアニメーションと同期させて気持ちよく振り返れる演出を組んでいるんですよ！"
     }
   },
   tetris: {
     code: "2025年3月8日 HEW 意欲賞（個人制作）",
     title: "モノクロテトリス",
+    download: { url: "downloads/monochrome_tetris.zip", label: "Windows版 ZIP をダウンロード (40 KB)", note: "解凍して MonochromeTetris.exe を起動すると遊べます" },
     sub: "制作期間：約3ヶ月（1年次） | C++ / conioex.h",
     specs: [
       { label: "制作形態", value: "個人制作（100%）" },
@@ -268,6 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalTitle = document.getElementById("modal-title");
   const modalSub = document.getElementById("modal-sub");
   const modalSpecGrid = document.getElementById("modal-spec-grid");
+  const modalDownloadBar = document.getElementById("modal-download-bar");
   const galleryStage = document.getElementById("gallery-stage");
   const galleryThumbs = document.getElementById("gallery-thumbs");
   const modalBackground = document.getElementById("modal-background");
@@ -581,6 +584,23 @@ document.addEventListener("DOMContentLoaded", () => {
         <span class="modal-spec-val">${s.value}</span>
       </div>
     `).join("");
+
+        if (data.download && data.download.url) {
+      modalDownloadBar.innerHTML = `
+        <div class="dl-info">
+          <strong>実行ファイルをダウンロードして遊ぶ</strong>
+          <span>${data.download.note}</span>
+        </div>
+        <a class="dl-btn" href="${data.download.url}" download>${data.download.label}</a>
+      `;
+    } else {
+      modalDownloadBar.innerHTML = `
+        <div class="dl-info">
+          <strong>ダウンロード案内</strong>
+          <span>${data.download ? data.download.note : ""}</span>
+        </div>
+      `;
+    }
 
     renderGallery(data.media);
     modalBackground.textContent = data.background;
