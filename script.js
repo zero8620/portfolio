@@ -59,7 +59,7 @@
   wire: {
     code: "個人制作（2Dワイヤーアクション）",
     title: "CHAIN SLASH（ワイヤーアクション）",
-    download: { url: "downloads/chain_slash.zip", label: "Windows版 ZIP をダウンロード (51.8 MB)", note: "解凍して nankafukkunoi.exe を起動するとそのまま遊べます" },
+    download: { url: "downloads/chain_slash.zip", label: "Windows版 ZIP をダウンロード (51.8 MB)", note: "解凍して CHAIN_SLASH.exe を起動するとそのまま遊べます" },
     sub: "制作期間：2026年10月 〜 継続中 | C++ / HLSL / Direct3D 11 / Direct2D / XAudio2",
     specs: [
       { label: "制作形態", value: "個人制作（100%）" },
@@ -107,7 +107,7 @@ float3 color = lerp(deepWater, reflCol * float3(0.84f, 0.86f, 0.95f), fresnel);`
   card: {
     code: "個人制作（パズルカードバトル）",
     title: "パズル型デッキ構築カードバトル",
-    download: { url: "downloads/card_battle.zip", label: "Windows版 ZIP をダウンロード (10.7 MB)", note: "解凍して zisyuseisaku.exe を起動するとそのまま遊べます" },
+    download: { url: "downloads/card_battle.zip", label: "Windows版 ZIP をダウンロード (10.7 MB)", note: "解凍して PuzzleDeckBattle.exe を起動するとそのまま遊べます" },
     sub: "制作期間：2026年8月 〜 2026年11月（完成） | C++ / Win32 API / GDI+ / WinMM",
     specs: [
       { label: "制作形態", value: "個人制作（100%）" },
