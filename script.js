@@ -2,7 +2,7 @@
   epsilon: {
     code: "個人制作（最注力作品）",
     title: "INSPACE Assistant（イプシロン）",
-    download: { url: "downloads/epsilon_android.apk", label: "Android版 APK をダウンロード (31.9 MB)", note: "Android実機にインストールしてローカル動作を体験できます" },
+    download: { url: "downloads/epsilon_android.apk", label: "Android版 APK (31.9 MB)", srcUrl: "downloads/epsilon_src.zip", srcLabel: "ソースコード ZIP (7.6 MB)", note: "Android実機用APKとC#/.NET MAUIソース一式をダウンロードできます" },
     sub: "制作期間：2025年10月 〜 継続中 | C# / .NET 9 / .NET MAUI / XAML",
     specs: [
       { label: "制作形態", value: "個人制作（100%）" },
@@ -59,7 +59,7 @@
   wire: {
     code: "個人制作（2Dワイヤーアクション）",
     title: "CHAIN SLASH（ワイヤーアクション）",
-    download: { url: "downloads/chain_slash.zip", label: "Windows版 ZIP をダウンロード (51.8 MB)", note: "解凍して CHAIN_SLASH.exe を起動するとそのまま遊べます" },
+    download: { url: "downloads/chain_slash.zip", label: "Windows版 ZIP (51.8 MB)", srcUrl: "downloads/chain_slash_src.zip", srcLabel: "ソースコード ZIP (126 KB)", note: "解凍して CHAIN_SLASH.exe を起動すると遊べます（C++/HLSLソースも同梱可）" },
     sub: "制作期間：2026年10月 〜 継続中 | C++ / HLSL / Direct3D 11 / Direct2D / XAudio2",
     specs: [
       { label: "制作形態", value: "個人制作（100%）" },
@@ -107,7 +107,7 @@ float3 color = lerp(deepWater, reflCol * float3(0.84f, 0.86f, 0.95f), fresnel);`
   card: {
     code: "個人制作（パズルカードバトル）",
     title: "パズル型デッキ構築カードバトル",
-    download: { url: "downloads/card_battle.zip", label: "Windows版 ZIP をダウンロード (10.7 MB)", note: "解凍して PuzzleDeckBattle.exe を起動するとそのまま遊べます" },
+    download: { url: "downloads/card_battle.zip", label: "Windows版 ZIP (10.7 MB)", srcUrl: "downloads/card_battle_src.zip", srcLabel: "ソースコード ZIP (67 KB)", note: "解凍して PuzzleDeckBattle.exe を起動するとそのまま遊べます" },
     sub: "制作期間：2026年8月 〜 2026年11月（完成） | C++ / Win32 API / GDI+ / WinMM",
     specs: [
       { label: "制作形態", value: "個人制作（100%）" },
@@ -159,7 +159,7 @@ float3 color = lerp(deepWater, reflCol * float3(0.84f, 0.86f, 0.95f), fresnel);`
   race: {
     code: "2026年3月10日 HEW 銅賞（チーム制作）",
     title: "あにまリズム♪（アニマルレース）",
-    download: { url: "", label: "", note: "アセット容量（約547MB）およびチーム制作の都合上、Web上ではプレイ動画・スクリーンショットのみ公開しています" },
+    download: { url: "", label: "", srcUrl: "downloads/race_result_src.zip", srcLabel: "担当ソースコード ZIP (4 KB)", note: "実行版は容量（約547MB）の都合上非公開ですが、担当したリザルト画面のソースコードはダウンロード可能です" },
     sub: "制作期間：2025年8月ごろ 〜 2026年2月ごろ（マスターアップ） | C++ / DirectX 11 / Assimp / DirectXMath",
     specs: [
       { label: "制作形態", value: "チーム制作" },
@@ -207,7 +207,7 @@ enum class ResultRank { Dachou, Basilisk, Musasabi };
   tetris: {
     code: "2025年3月8日 HEW 意欲賞（個人制作）",
     title: "モノクロテトリス",
-    download: { url: "downloads/monochrome_tetris.zip", label: "Windows版 ZIP をダウンロード (40 KB)", note: "解凍して MonochromeTetris.exe を起動すると遊べます" },
+    download: { url: "downloads/monochrome_tetris.zip", label: "Windows版 ZIP (40 KB)", srcUrl: "downloads/monochrome_tetris_src.zip", srcLabel: "ソースコード ZIP (16 KB)", note: "解凍して MonochromeTetris.exe を起動すると遊べます" },
     sub: "制作期間：約3ヶ月（1年次） | C++ / conioex.h",
     specs: [
       { label: "制作形態", value: "個人制作（100%）" },
@@ -585,20 +585,19 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `).join("");
 
-        if (data.download && data.download.url) {
+        if (data.download) {
+      const exeBtn = data.download.url
+        ? `<a class="dl-btn" href="${data.download.url}" download>${data.download.label}</a>`
+        : "";
+      const srcBtn = data.download.srcUrl
+        ? `<a class="dl-btn src" href="${data.download.srcUrl}" download>${data.download.srcLabel}</a>`
+        : "";
       modalDownloadBar.innerHTML = `
         <div class="dl-info">
-          <strong>実行ファイルをダウンロードして遊ぶ</strong>
+          <strong>ダウンロード（実行ファイル / ソースコード）</strong>
           <span>${data.download.note}</span>
         </div>
-        <a class="dl-btn" href="${data.download.url}" download>${data.download.label}</a>
-      `;
-    } else {
-      modalDownloadBar.innerHTML = `
-        <div class="dl-info">
-          <strong>ダウンロード案内</strong>
-          <span>${data.download ? data.download.note : ""}</span>
-        </div>
+        <div class="dl-actions">${exeBtn}${srcBtn}</div>
       `;
     }
 

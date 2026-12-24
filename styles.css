@@ -1433,3 +1433,19 @@ body.force-mobile-preview .mobile-bottom-nav a {
 .dl-btn:hover {
   opacity: 0.88;
 }
+.dl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dl-btn.src {
+  background: var(--bg-surface);
+  color: var(--ink-main) !important;
+  border: 1px solid var(--line-strong);
+}
+
+.dl-btn.src:hover {
+  background: var(--ink-main);
+  color: #ffffff !important;
+}
