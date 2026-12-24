@@ -159,7 +159,7 @@ float3 color = lerp(deepWater, reflCol * float3(0.84f, 0.86f, 0.95f), fresnel);`
   race: {
     code: "2026年3月10日 HEW 銅賞（チーム制作）",
     title: "あにまリズム♪（アニマルレース）",
-    download: { url: "", label: "", srcUrl: "downloads/race_result_src.zip", srcLabel: "担当ソースコード ZIP (4 KB)", note: "実行版は容量（約547MB）の都合上非公開ですが、担当したリザルト画面のソースコードはダウンロード可能です" },
+    download: { url: "", label: "", srcUrl: "downloads/animal_race_src.zip", srcLabel: "ソースコード ZIP (1.5 MB)", note: "実行版は容量（約547MB）の都合上非公開ですが、プロジェクトのソースコード一式はダウンロード可能です" },
     sub: "制作期間：2025年8月ごろ 〜 2026年2月ごろ（マスターアップ） | C++ / DirectX 11 / Assimp / DirectXMath",
     specs: [
       { label: "制作形態", value: "チーム制作" },
